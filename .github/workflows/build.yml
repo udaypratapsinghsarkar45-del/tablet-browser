@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip & Fix Gradle/Kotlin Config
+      - name: Unzip & Fix Gradle/Kotlin/KSP Config
         run: |
           unzip -o TabSpecWebView-Android-Kotlin.zip -d project_src
           if [ -f "project_src/settings.gradle" ] || [ -f "project_src/settings.gradle.kts" ]; then
@@ -23,8 +23,9 @@ jobs:
             mv "$SUBDIR"/* ./
           fi
           
-          # Replace invalid Kotlin/AGP versions with stable compatible ones
+          # Replace Kotlin, KSP, and AGP versions with valid compatible ones
           find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.toml" \) -exec sed -i 's/2\.0\.21/1.9.24/g' {} +
+          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.toml" \) -exec sed -i 's/1\.9\.24-1\.0\.[0-9]*/1.9.24-1.0.20/g' {} +
           find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.toml" \) -exec sed -i 's/8\.[7-9]\.[0-9]/8.5.2/g' {} +
           find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.toml" \) -exec sed -i 's/9\.[0-9]\.[0-9]/8.5.2/g' {} +
 
